@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hibernia Home Improvements | Roofing & Home Improvements Ireland</title>
+    <meta name="description" content="Nationwide emergency roof repairs, house painting and home improvements across Ireland. Free call outs. Free detailed quotations. Call 085 218 7588.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy:        #0d2156;
+            --navy-dark:   #091540;
+            --navy-light:  #1a3270;
+            --slate:       #4b5563;
+            --slate-light: #9ca3af;
+            --accent:      #f97316;
+            --accent-dark: #ea6c0a;
+            --white:       #ffffff;
+            --off-white:   #f8fafc;
+            --light-grey:  #e5e7eb;
+            --text:        #111827;
+            --text-muted:  #6b7280;
+            --font-h:      'Oswald', sans-serif;
+            --font-b:      'Inter', sans-serif;
+            --radius:      8px;
+            --shadow:      0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+            --shadow-lg:   0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-b);
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex; align-items: center; gap: .5rem;
+            padding: .9rem 2rem; border-radius: var(--radius);
+            font-family: var(--font-h); font-weight: 600; font-size: 1rem;
+            letter-spacing: .05em; text-transform: uppercase;
+            text-decoration: none; cursor: pointer; border: none;
+            transition: all .2s ease;
+        }
+        .btn-primary  { background: var(--accent); color: var(--white); }
+        .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249,115,22,.4); }
+        .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-secondary:hover { background: var(--white); color: var(--navy); transform: translateY(-2px); }
+
+        /* ── Section typography ── */
+        .section-label {
+            font-family: var(--font-h); font-size: .85rem; font-weight: 600;
+            letter-spacing: .15em; text-transform: uppercase; color: var(--accent);
+            margin-bottom: .75rem;
+        }
+        .section-title {
+            font-family: var(--font-h); font-size: clamp(2rem,4vw,3rem);
+            font-weight: 700; color: var(--navy); line-height: 1.1; margin-bottom: 1rem;
+        }
+        .section-subtitle { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; line-height: 1.7; }
+        .section-header { margin-bottom: 3rem; }
+        .section-header.centered { text-align: center; }
+        .section-header.centered .section-subtitle { margin: 0 auto; }
+        .divider { width: 60px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1.5rem; }
+        .divider.c { margin-left: auto; margin-right: auto; }
+
+        /* ── Fade-in animation ── */
+        .fade-in { opacity: 0; transform: translateY(25px); transition: opacity .6s ease, transform .6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ════════════════════════════
+           NAVBAR
+        ════════════════════════════ */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 0; transition: all .3s ease; background: transparent;
+        }
+        .navbar.scrolled { background: var(--navy-dark); box-shadow: 0 2px 20px rgba(0,0,0,.3); padding: .7rem 0; }
+        .navbar-inner { display: flex; align-items: center; justify-content: space-between; }
+        .navbar-logo {
+            font-family: var(--font-h); font-size: 1.3rem; font-weight: 700;
+            color: var(--white); text-decoration: none; letter-spacing: .02em; line-height: 1.2;
+        }
+        .navbar-logo span { color: var(--accent); }
+        .navbar-logo small { display: block; font-size: .62rem; font-weight: 400; letter-spacing: .12em; color: var(--slate-light); font-family: var(--font-b); }
+        .navbar-right { display: flex; align-items: center; gap: 1rem; }
+        .navbar-phone {
+            display: flex; align-items: center; gap: .4rem;
+            color: var(--white); text-decoration: none; font-weight: 600;
+            font-size: 1rem; font-family: var(--font-h); letter-spacing: .02em;
+        }
+        .navbar-phone:hover { color: var(--accent); }
+        .navbar-phone svg { width: 16px; height: 16px; fill: var(--accent); }
+        @media (max-width: 640px) { .navbar-phone-label { display: none; } }
+
+        /* ════════════════════════════
+           HERO
+        ════════════════════════════ */
+        .hero {
+            min-height: 100vh; background: var(--navy-dark);
+            position: relative; display: flex; align-items: center;
+            overflow: hidden; padding: 7rem 0 5rem;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,.018) 40px, rgba(255,255,255,.018) 80px);
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+            background: linear-gradient(to bottom right, transparent 49.9%, var(--off-white) 50%);
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 730px; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: rgba(249,115,22,.13); border: 1px solid rgba(249,115,22,.4);
+            color: var(--accent); padding: .4rem 1rem; border-radius: 100px;
+            font-size: .78rem; font-weight: 600; letter-spacing: .12em;
+            text-transform: uppercase; margin-bottom: 1.5rem;
+        }
+        .hero-badge-dot {
+            width: 8px; height: 8px; background: var(--accent);
+            border-radius: 50%; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+
+        .hero-title {
+            font-family: var(--font-h); font-size: clamp(2.8rem,7vw,5.2rem);
+            font-weight: 700; color: var(--white); line-height: 1;
+            letter-spacing: -.01em; margin-bottom: 1.25rem;
+        }
+        .hero-title .hl { color: var(--accent); display: block; }
+
+        .hero-subtitle {
+            font-size: clamp(.95rem,2.2vw,1.15rem); color: rgba(255,255,255,.7);
+            max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem;
+        }
+
+        .hero-phone-link {
+            display: inline-flex; align-items: center; gap: .85rem;
+            font-family: var(--font-h); font-size: clamp(1.9rem,5vw,3rem);
+            font-weight: 700; color: var(--white); text-decoration: none;
+            margin-bottom: 2.5rem; transition: color .2s;
+        }
+        .hero-phone-link:hover { color: var(--accent); }
+        .hero-phone-ring {
+            width: 54px; height: 54px; background: var(--accent); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            animation: ring 4s infinite;
+        }
+        @keyframes ring {
+            0%,88%,100%{transform:rotate(0)}
+            90%{transform:rotate(-15deg)} 92%{transform:rotate(15deg)}
+            94%{transform:rotate(-10deg)} 96%{transform:rotate(10deg)}
+        }
+        .hero-phone-ring svg { width: 24px; height: 24px; fill: var(--white); }
+
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .hero-chip {
+            display: flex; align-items: center; gap: .45rem;
+            color: rgba(255,255,255,.75); font-size: .88rem;
+        }
+        .hero-chip::before {
+            content: '✓'; display: flex; align-items: center; justify-content: center;
+            width: 20px; height: 20px; background: var(--accent); color: #fff;
+            border-radius: 50%; font-size: .6rem; font-weight: 700; flex-shrink: 0;
+        }
+
+        /* ════════════════════════════
+           STATS BAR
+        ════════════════════════════ */
+        .stats { background: var(--accent); padding: 2.5rem 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; text-align: center; }
+        @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
+        .stat-item h3 { font-family: var(--font-h); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: var(--white); line-height: 1; margin-bottom: .2rem; }
+        .stat-item p { font-size: .82rem; color: rgba(255,255,255,.85); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+
+        /* ════════════════════════════
+           SERVICES
+        ════════════════════════════ */
+        .services { padding: 5rem 0; background: var(--off-white); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr)); gap: 1.5rem; }
+
+        .scard {
+            background: var(--white); border-radius: var(--radius);
+            padding: 2rem; box-shadow: var(--shadow);
+            border-left: 4px solid transparent;
+            opacity: 0; transform: translateY(28px);
+            transition: opacity .55s ease, transform .55s ease, border-color .2s, box-shadow .2s;
+        }
+        .scard.visible { opacity: 1; transform: translateY(0); }
+        .scard:hover { border-left-color: var(--accent); transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+        .scard-icon {
+            width: 54px; height: 54px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            border-radius: var(--radius); display: flex; align-items: center;
+            justify-content: center; margin-bottom: 1.2rem;
+        }
+        .scard-icon svg { width: 26px; height: 26px; fill: var(--accent); }
+        .scard h3 { font-family: var(--font-h); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: .65rem; letter-spacing: .02em; }
+        .scard p { font-size: .88rem; color: var(--text-muted); line-height: 1.65; }
+
+        /* ════════════════════════════
+           WHY CHOOSE US
+        ════════════════════════════ */
+        .why { padding: 5rem 0; background: var(--navy); position: relative; overflow: hidden; }
+        .why::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(45deg,transparent,transparent 50px,rgba(255,255,255,.012) 50px,rgba(255,255,255,.012) 100px);
+        }
+        .why .section-title { color: var(--white); }
+
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; position: relative; z-index: 1; }
+
+        .wcard {
+            background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
+            border-radius: var(--radius); padding: 1.75rem; display: flex; gap: 1.2rem;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity .55s ease, transform .55s ease, background .2s, border-color .2s;
+        }
+        .wcard.visible { opacity: 1; transform: translateY(0); }
+        .wcard:hover { background: rgba(255,255,255,.09); border-color: var(--accent); }
+
+        .wcard-icon {
+            width: 46px; height: 46px; background: var(--accent);
+            border-radius: var(--radius); display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0;
+        }
+        .wcard-icon svg { width: 22px; height: 22px; fill: var(--white); }
+        .wcard h3 { font-family: var(--font-h); font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: .35rem; letter-spacing: .02em; }
+        .wcard p { font-size: .86rem; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+        /* ════════════════════════════
+           COVERAGE
+        ════════════════════════════ */
+        .coverage { padding: 5rem 0; background: var(--white); }
+        .cov-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        @media (max-width: 800px) { .cov-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+        .cov-provinces { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+        .province { background: var(--off-white); border-radius: var(--radius); padding: 1.2rem; border-top: 3px solid var(--accent); }
+        .province h4 { font-family: var(--font-h); font-size: .8rem; font-weight: 600; color: var(--navy); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .65rem; }
+        .province ul { list-style: none; }
+        .province li { font-size: .84rem; color: var(--text-muted); padding: .18rem 0; display: flex; align-items: center; gap: .35rem; }
+        .province li::before { content: '→'; color: var(--accent); font-weight: 700; font-size: .78rem; }
+
+        .cov-visual {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-light));
+            border-radius: 12px; padding: 3rem 2rem; text-align: center;
+            position: relative; overflow: hidden; min-height: 420px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
+        }
+        .cov-visual::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(249,115,22,.15), transparent 55%),
+                        radial-gradient(circle at 70% 75%, rgba(249,115,22,.08), transparent 50%);
+        }
+        .cov-visual > * { position: relative; z-index: 1; }
+        .cov-visual svg { width: 130px; height: 130px; }
+        .cov-visual h3 { font-family: var(--font-h); font-size: 2rem; font-weight: 700; color: var(--white); }
+        .cov-visual p { color: rgba(255,255,255,.6); font-size: .95rem; }
+        .cov-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+        .cov-tag { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.8); padding: .28rem .7rem; border-radius: 100px; font-size: .74rem; font-weight: 500; }
+
+        /* ════════════════════════════
+           EMERGENCY BANNER
+        ════════════════════════════ */
+        .emergency { background: var(--accent); padding: 3.5rem 0; text-align: center; }
+        .emergency h2 { font-family: var(--font-h); font-size: clamp(1.6rem,4vw,2.6rem); font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+        .emergency p { color: rgba(255,255,255,.88); margin-bottom: 1.75rem; font-size: 1.05rem; }
+        .emergency-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ════════════════════════════
+           CONTACT
+        ════════════════════════════ */
+        .contact { padding: 5rem 0; background: var(--off-white); }
+        .contact-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: start; }
+        @media (max-width: 800px) { .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+        .cinfo-list { display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 1.75rem; }
+        .cinfo-item {
+            display: flex; align-items: center; gap: 1rem;
+            text-decoration: none; color: var(--text); transition: color .2s;
+        }
+        .cinfo-item:hover { color: var(--accent); }
+        .cinfo-item:hover .cinfo-icon { background: var(--accent); }
+        .cinfo-icon {
+            width: 48px; height: 48px; background: var(--navy);
+            border-radius: var(--radius); display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; transition: background .2s;
+        }
+        .cinfo-icon svg { width: 21px; height: 21px; fill: var(--white); }
+        .cinfo-text strong { display: block; font-family: var(--font-h); font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--slate); margin-bottom: .1rem; }
+        .cinfo-text span { font-size: .98rem; font-weight: 500; }
+
+        .wa-btn {
+            display: inline-flex; align-items: center; gap: .7rem;
+            background: #25D366; color: var(--white); padding: .85rem 1.6rem;
+            border-radius: var(--radius); text-decoration: none;
+            font-weight: 600; font-family: var(--font-h); letter-spacing: .06em;
+            text-transform: uppercase; transition: all .2s; font-size: .95rem;
+        }
+        .wa-btn:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,.35); }
+        .wa-btn svg { width: 20px; height: 20px; fill: var(--white); }
+
+        /* Form */
+        .cform { background: var(--white); border-radius: 12px; padding: 2.5rem; box-shadow: var(--shadow-lg); }
+        .cform h3 { font-family: var(--font-h); font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem; }
+        .fg { margin-bottom: 1.2rem; }
+        .fg label { display: block; font-size: .8rem; font-weight: 600; color: var(--slate); margin-bottom: .35rem; letter-spacing: .04em; text-transform: uppercase; }
+        .fg input, .fg textarea, .fg select {
+            width: 100%; padding: .85rem 1rem; border: 2px solid var(--light-grey);
+            border-radius: var(--radius); font-family: var(--font-b); font-size: .95rem;
+            color: var(--text); background: var(--white); outline: none; transition: border-color .2s;
+        }
+        .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--navy); }
+        .fg textarea { resize: vertical; min-height: 115px; }
+        .fg input.err, .fg textarea.err { border-color: #ef4444; }
+        .form-submit { width: 100%; justify-content: center; }
+        .form-ok {
+            display: none; background: #d1fae5; border: 1px solid #6ee7b7;
+            color: #065f46; padding: 1rem; border-radius: var(--radius);
+            font-weight: 500; text-align: center; margin-top: 1rem; font-size: .92rem;
+        }
+
+        /* ════════════════════════════
+           FOOTER
+        ════════════════════════════ */
+        .footer { background: var(--navy-dark); color: rgba(255,255,255,.65); padding: 3.5rem 0 0; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+        .footer-logo { font-family: var(--font-h); font-size: 1.35rem; font-weight: 700; color: var(--white); margin-bottom: .9rem; }
+        .footer-logo span { color: var(--accent); }
+        .footer-brand p { font-size: .88rem; line-height: 1.75; max-width: 310px; }
+        .footer-socials { display: flex; gap: .65rem; margin-top: 1.2rem; }
+        .fsoc {
+            width: 36px; height: 36px; background: rgba(255,255,255,.08);
+            border-radius: var(--radius); display: flex; align-items: center;
+            justify-content: center; text-decoration: none; color: rgba(255,255,255,.65); transition: all .2s;
+        }
+        .fsoc:hover { background: var(--accent); color: var(--white); }
+        .fsoc svg { width: 17px; height: 17px; fill: currentColor; }
+
+        .footer-col h4 { font-family: var(--font-h); font-size: .82rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--white); margin-bottom: 1rem; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+        .footer-links a { color: rgba(255,255,255,.58); text-decoration: none; font-size: .88rem; transition: color .2s; }
+        .footer-links a:hover { color: var(--accent); }
+        .fci { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .55rem; font-size: .88rem; }
+        .fci a { color: rgba(255,255,255,.58); text-decoration: none; transition: color .2s; }
+        .fci a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.08); padding: 1.2rem 0;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem;
+        }
+        .footer-bottom p { font-size: .8rem; }
+
+        /* ════════════════════════════
+           MOBILE STICKY BAR
+        ════════════════════════════ */
+        .mob-bar {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+            background: var(--navy-dark); border-top: 2px solid var(--accent);
+            padding: .7rem 1rem; gap: .65rem;
+        }
+        @media (max-width: 768px) { .mob-bar { display: flex; } .footer { padding-bottom: 5rem; } }
+        .mob-bar .btn { flex: 1; justify-content: center; padding: .75rem .5rem; font-size: .85rem; }
+        .mob-wa {
+            flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+            background: #25D366; color: var(--white); border-radius: var(--radius);
+            text-decoration: none; font-weight: 700; font-family: var(--font-h);
+            font-size: .85rem; letter-spacing: .05em; text-transform: uppercase;
+        }
+        .mob-wa svg { width: 16px; height: 16px; fill: var(--white); }
+        .mob-q {
+            flex: 1; display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+            color: var(--white); border-radius: var(--radius); text-decoration: none;
+            font-weight: 600; font-family: var(--font-h); font-size: .85rem;
+            letter-spacing: .05em; text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <div class="navbar-inner">
+            <a href="#hero" class="navbar-logo">
+                Hibernia <span>HI</span>
+                <small>Home Improvements</small>
+            </a>
+            <div class="navbar-right">
+                <a href="tel:+353852187588" class="navbar-phone">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span class="navbar-phone-label">085 218 7588</span>
+                </a>
+                <a href="#contact" class="btn btn-primary" style="padding:.55rem 1.2rem;font-size:.82rem;">Free Quote</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Emergency Service Available 24/7
+            </div>
+            <h1 class="hero-title">
+                Ireland's Trusted
+                <span class="hl">Roofing &amp; Home</span>
+                Improvement Experts
+            </h1>
+            <p class="hero-subtitle">
+                Nationwide emergency roof repairs, professional house painting, and general home improvements. We come to you — anywhere in Ireland — with free call outs and free detailed quotations.
+            </p>
+            <a href="tel:+353852187588" class="hero-phone-link">
+                <div class="hero-phone-ring">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </div>
+                085 218 7588
+            </a>
+            <div class="hero-ctas">
+                <a href="tel:+353852187588" class="btn btn-primary">
+                    <svg style="width:17px;height:17px;fill:currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    Call Now — It's Free
+                </a>
+                <a href="#contact" class="btn btn-secondary">Get a Free Quote</a>
+            </div>
+            <div class="hero-chips">
+                <div class="hero-chip">Free Call Outs</div>
+                <div class="hero-chip">Free Quotations</div>
+                <div class="hero-chip">Nationwide Coverage</div>
+                <div class="hero-chip">Emergency Service</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ STATS ═══════════════════════════════════════════════ -->
+<div class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item"><h3>32+</h3><p>Counties Served</p></div>
+            <div class="stat-item"><h3>100%</h3><p>Free Call Outs</p></div>
+            <div class="stat-item"><h3>24/7</h3><p>Emergency Response</p></div>
+            <div class="stat-item"><h3>Free</h3><p>Detailed Quotations</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- ══ SERVICES ════════════════════════════════════════════ -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-header centered fade-in">
+            <div class="section-label">What We Do</div>
+            <div class="divider c"></div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">From emergency repairs to full roof replacements, house painting, and beyond — we handle it all with expertise and care.</p>
+        </div>
+        <div class="services-grid">
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+                <h3>Complete New Roof Construction</h3>
+                <p>Full new roof installations built to last, using quality materials suited to the Irish climate. Professional finish, guaranteed workmanship.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></div>
+                <h3>Roof Repairs</h3>
+                <p>Emergency and planned repairs for all roof types — slates, tiles, felt, flat roofs. Fast response to stop leaks and prevent further damage.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 7.48 2 13c0 1.85.5 3.58 1.38 5.06L2 22l4.19-1.3A9.956 9.956 0 0 0 12 23c5.52 0 10-4.48 10-10S17.52 3 12 3zm-1 14H9V9h2v8zm4 0h-2V9h2v8z"/></svg></div>
+                <h3>Roof Maintenance</h3>
+                <p>Professional cleaning, re-sealing, and preventative treatment. Extend your roof's life and protect against moss, algae, and weathering.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+                <h3>uPVC Guttering</h3>
+                <p>Supply and installation of new guttering systems, repairs to existing gutters, downpipes, and fascia boards. Keeps water away from your home.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></div>
+                <h3>Chimney Services</h3>
+                <p>Lead work, repointing, chimney stack repairs and rebuilds. Weather-tight solutions to keep your chimney safe and your home dry.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M5 3H3v18h18v-2H5V3zm4 12h2V9H9v6zm4 2h2V7h-2v10zm4-4h2v-4h-2v4z"/></svg></div>
+                <h3>Roof Framing</h3>
+                <p>Structural roof framing for new builds, extensions, and replacements. Engineered for strength and built to meet Irish building standards.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37l-1.34-1.34c-.39-.39-1.02-.39-1.41 0L9 12.25 11.75 15l9.96-9.96c.39-.39.39-1.02 0-1.41z"/></svg></div>
+                <h3>House Painting</h3>
+                <p>Interior and exterior house painting by skilled tradespeople. Quality finishes, properly prepped surfaces, and lasting results that refresh your home.</p>
+            </div>
+
+            <div class="scard">
+                <div class="scard-icon"><svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg></div>
+                <h3>General Home Improvements</h3>
+                <p>Patio laying, tiling, minor construction, and more. Whatever your home needs, our experienced team can get the job done properly.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ════════════════════════════════════════ -->
+<section class="why" id="why-us">
+    <div class="container">
+        <div class="section-header centered fade-in" style="position:relative;z-index:1">
+            <div class="section-label">Why Hibernia</div>
+            <div class="divider c"></div>
+            <h2 class="section-title" style="color:var(--white)">Why Choose Us</h2>
+            <p class="section-subtitle" style="color:rgba(255,255,255,.6);margin:0 auto">We built our reputation on showing up, doing the job right, and treating every customer's home like our own.</p>
+        </div>
+        <div class="why-grid">
+
+            <div class="wcard">
+                <div class="wcard-icon"><svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>
+                <div>
+                    <h3>Free Call Outs</h3>
+                    <p>We come to you at no cost, anywhere in Ireland. No hidden charges, no obligation — just honest advice on what your home needs.</p>
+                </div>
+            </div>
+
+            <div class="wcard">
+                <div class="wcard-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                <div>
+                    <h3>Free Detailed Quotations</h3>
+                    <p>Receive a full written quote with no pressure to proceed. You'll know exactly what you're getting before any work begins.</p>
+                </div>
+            </div>
+
+            <div class="wcard">
+                <div class="wcard-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+                <div>
+                    <h3>Nationwide Coverage</h3>
+                    <p>Serving all 32 counties. From Donegal to Kerry, Dublin to Galway — distance is no obstacle for our team.</p>
+                </div>
+            </div>
+
+            <div class="wcard">
+                <div class="wcard-icon"><svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></div>
+                <div>
+                    <h3>Emergency Service Available</h3>
+                    <p>Roof leak in the middle of the night? Storm damage? We respond fast, because we know water damage doesn't wait.</p>
+                </div>
+            </div>
+
+            <div class="wcard">
+                <div class="wcard-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+                <div>
+                    <h3>Highly Experienced Team</h3>
+                    <p>Our tradespeople bring years of hands-on experience across all types of roofing, painting, and home improvement projects.</p>
+                </div>
+            </div>
+
+            <div class="wcard">
+                <div class="wcard-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div>
+                    <h3>Customer Satisfaction First</h3>
+                    <p>We don't finish until you're happy. Honest work, clean sites, and customers who are delighted to recommend us.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══ COVERAGE ════════════════════════════════════════════ -->
+<section class="coverage" id="coverage">
+    <div class="container">
+        <div class="cov-layout">
+            <div>
+                <div class="section-header fade-in">
+                    <div class="section-label">Where We Work</div>
+                    <div class="divider"></div>
+                    <h2 class="section-title">Nationwide Coverage Across Ireland</h2>
+                    <p class="section-subtitle">No matter where in Ireland you are, Hibernia Home Improvements can reach you. We operate across all four provinces.</p>
+                </div>
+                <div class="cov-provinces fade-in">
+                    <div class="province">
+                        <h4>Connacht</h4>
+                        <ul>
+                            <li>Galway</li><li>Mayo</li><li>Sligo</li>
+                            <li>Roscommon</li><li>Leitrim</li>
+                        </ul>
+                    </div>
+                    <div class="province">
+                        <h4>Leinster</h4>
+                        <ul>
+                            <li>Dublin (N, S &amp; W)</li><li>Meath</li><li>Louth</li>
+                            <li>Longford</li><li>Westmeath</li><li>Offaly</li><li>Laois</li>
+                        </ul>
+                    </div>
+                    <div class="province">
+                        <h4>Ulster</h4>
+                        <ul>
+                            <li>Donegal</li><li>Cavan</li><li>Monaghan</li>
+                        </ul>
+                    </div>
+                    <div class="province">
+                        <h4>Munster</h4>
+                        <ul>
+                            <li>Clare</li><li>Limerick</li><li>Kerry</li>
+                            <li>Cork</li><li>Tipperary</li><li>Waterford</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="cov-visual fade-in">
+                <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M100 12 C82 16,58 28,46 50 C34 72,28 84,18 100 C8 116,14 138,26 154 C38 170,32 182,44 198 C56 214,76 224,96 228 C116 232,136 226,154 214 C172 202,182 186,186 166 C190 146,184 124,172 108 C160 92,166 72,154 56 C142 40,128 24,110 14 Z"
+                          fill="rgba(255,255,255,0.08)" stroke="rgba(249,115,22,0.7)" stroke-width="2.5"/>
+                    <circle cx="60"  cy="62"  r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="75"  cy="110" r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="100" cy="82"  r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="147" cy="92"  r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="150" cy="130" r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="140" cy="166" r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="88"  cy="178" r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="52"  cy="152" r="4" fill="rgba(249,115,22,.85)"/>
+                    <circle cx="152" cy="108" r="8" fill="rgba(249,115,22,.25)"/>
+                    <circle cx="152" cy="108" r="4" fill="rgba(249,115,22,1)"/>
+                </svg>
+                <h3>All 32 Counties</h3>
+                <p>We serve every corner of Ireland</p>
+                <div class="cov-tags">
+                    <span class="cov-tag">Donegal</span>
+                    <span class="cov-tag">Dublin</span>
+                    <span class="cov-tag">Galway</span>
+                    <span class="cov-tag">Cork</span>
+                    <span class="cov-tag">Mayo</span>
+                    <span class="cov-tag">Sligo</span>
+                    <span class="cov-tag">Meath</span>
+                    <span class="cov-tag">Limerick</span>
+                    <span class="cov-tag">Kerry</span>
+                    <span class="cov-tag">Clare</span>
+                    <span class="cov-tag">+ All Ireland</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ EMERGENCY BANNER ════════════════════════════════════ -->
+<section class="emergency">
+    <div class="container">
+        <h2>Roof Leaking Right Now?</h2>
+        <p>Don't let water damage get worse. Call us immediately — emergency response, anywhere in Ireland.</p>
+        <div class="emergency-btns">
+            <a href="tel:+353852187588" class="btn btn-secondary">
+                <svg style="width:17px;height:17px;fill:currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call 085 218 7588
+            </a>
+            <a href="https://wa.me/353852187588" class="btn" style="background:white;color:var(--accent)">
+                <svg style="width:17px;height:17px;fill:currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                WhatsApp Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CONTACT ═════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-header centered fade-in">
+            <div class="section-label">Get In Touch</div>
+            <div class="divider c"></div>
+            <h2 class="section-title">Contact Us Today</h2>
+            <p class="section-subtitle">Reach out however suits you — call, WhatsApp, email, or fill in the form. We'll get back to you fast.</p>
+        </div>
+        <div class="contact-layout">
+            <div>
+                <div class="cinfo-list">
+                    <a href="tel:+353852187588" class="cinfo-item">
+                        <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+                        <div class="cinfo-text"><strong>Phone</strong><span>085 218 7588</span></div>
+                    </a>
+                    <a href="mailto:hiberniahi@gmail.com" class="cinfo-item">
+                        <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                        <div class="cinfo-text"><strong>Email</strong><span>hiberniahi@gmail.com</span></div>
+                    </a>
+                    <a href="https://wa.me/353852187588" class="cinfo-item">
+                        <div class="cinfo-icon" style="background:#25D366"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></div>
+                        <div class="cinfo-text"><strong>WhatsApp</strong><span>Message us instantly</span></div>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="cinfo-item">
+                        <div class="cinfo-icon" style="background:#1877F2"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+                        <div class="cinfo-text"><strong>Facebook</strong><span>Find us on Facebook</span></div>
+                    </a>
+                </div>
+                <a href="https://wa.me/353852187588" class="wa-btn">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    Chat on WhatsApp
+                </a>
+            </div>
+
+            <div class="cform fade-in">
+                <h3>Request a Free Quote</h3>
+                <form id="quoteForm" novalidate>
+                    <div class="fg">
+                        <label for="fname">Your Name *</label>
+                        <input type="text" id="fname" name="name" placeholder="e.g. John Murphy" required>
+                    </div>
+                    <div class="fg">
+                        <label for="fphone">Phone Number *</label>
+                        <input type="tel" id="fphone" name="phone" placeholder="e.g. 087 123 4567" required>
+                    </div>
+                    <div class="fg">
+                        <label for="fservice">Service Required</label>
+                        <select id="fservice" name="service">
+                            <option value="">— Select a service —</option>
+                            <option>Complete New Roof Construction</option>
+                            <option>Roof Repairs</option>
+                            <option>Roof Maintenance</option>
+                            <option>uPVC Guttering</option>
+                            <option>Chimney Services</option>
+                            <option>Roof Framing</option>
+                            <option>House Painting</option>
+                            <option>General Home Improvements</option>
+                            <option>Other / Not sure</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label for="fmsg">Tell us about your job *</label>
+                        <textarea id="fmsg" name="message" placeholder="Briefly describe the work needed, your location, and any urgency..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <svg style="width:17px;height:17px;fill:currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        Send My Request
+                    </button>
+                    <div class="form-ok" id="formOk">
+                        Thanks! We've received your request and will be in touch shortly. For urgent matters call <strong>085 218 7588</strong>.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">Hibernia <span>Home Improvements</span></div>
+                <p>Nationwide roofing, painting, and home improvement services across Ireland. Free call outs, free quotations, and emergency response available.</p>
+                <div class="footer-socials">
+                    <a href="https://wa.me/353852187588" class="fsoc" title="WhatsApp">
+                        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="fsoc" title="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="tel:+353852187588" class="fsoc" title="Call us">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">New Roof Construction</a></li>
+                    <li><a href="#services">Roof Repairs</a></li>
+                    <li><a href="#services">Roof Maintenance</a></li>
+                    <li><a href="#services">uPVC Guttering</a></li>
+                    <li><a href="#services">Chimney Services</a></li>
+                    <li><a href="#services">Roof Framing</a></li>
+                    <li><a href="#services">House Painting</a></li>
+                    <li><a href="#services">Home Improvements</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="fci"><span>📞</span><a href="tel:+353852187588">085 218 7588</a></div>
+                <div class="fci"><span>✉️</span><a href="mailto:hiberniahi@gmail.com">hiberniahi@gmail.com</a></div>
+                <div class="fci"><span>💬</span><a href="https://wa.me/353852187588">WhatsApp Us</a></div>
+                <div class="fci"><span>🌍</span><span>Nationwide, Ireland</span></div>
+                <br>
+                <a href="#contact" class="btn btn-primary" style="font-size:.8rem;padding:.6rem 1.2rem">Free Quote</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Hibernia Home Improvements. All rights reserved.</p>
+            <p>Free Call Outs &middot; Free Quotations &middot; Emergency Service &middot; Nationwide Ireland</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ══ MOBILE STICKY BAR ══════════════════════════════════ -->
+<div class="mob-bar">
+    <a href="tel:+353852187588" class="btn btn-primary">
+        <svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Call Now
+    </a>
+    <a href="https://wa.me/353852187588" class="mob-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+    </a>
+    <a href="#contact" class="mob-q">Quote</a>
+</div>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Scroll-triggered animations
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.scard, .wcard, .fade-in').forEach((el, i) => {
+        if (el.classList.contains('scard') || el.classList.contains('wcard')) {
+            el.style.transitionDelay = (i % 4) * 0.08 + 's';
+        }
+        io.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const id = a.getAttribute('href');
+            if (id === '#') return;
+            const target = document.querySelector(id);
+            if (target) {
+                e.preventDefault();
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navbar.offsetHeight, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Contact form — mailto fallback for static hosting
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name    = document.getElementById('fname').value.trim();
+        const phone   = document.getElementById('fphone').value.trim();
+        const service = document.getElementById('fservice').value;
+        const msg     = document.getElementById('fmsg').value.trim();
+
+        let valid = true;
+        [['fname', name], ['fphone', phone], ['fmsg', msg]].forEach(([id, v]) => {
+            const el = document.getElementById(id);
+            if (!v) { el.classList.add('err'); valid = false; }
+            el.addEventListener('input', () => el.classList.remove('err'), { once: true });
+        });
+        if (!valid) return;
+
+        const subject = encodeURIComponent('Quote Request from ' + name);
+        const body    = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nService: ' + (service || 'Not specified') + '\n\nMessage:\n' + msg);
+
+        document.getElementById('formOk').style.display = 'block';
+        this.querySelector('button[type="submit"]').disabled = true;
+        setTimeout(() => { window.location.href = 'mailto:hiberniahi@gmail.com?subject=' + subject + '&body=' + body; }, 700);
+    });
+</script>
+</body>
+</html>
